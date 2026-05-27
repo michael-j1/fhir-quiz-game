@@ -82,23 +82,26 @@ const explanationText = document.getElementById("explanation-text");
 const nextTurnBtn = document.getElementById("next-turn-btn");
 
 const numericBallDisplay = document.getElementById("numeric-ball-display");
-const wheelContainer = document.querySelector(".wheel-visualizer-container");
+const rouletteWheel = document.getElementById("roulette-wheel");
 
 // --- GAME LOGIC ---
 
-// 1. Spin the Wheel with Visual Sequence
+// 1. Spin the Wheel with Physical Rotation (CSP-Safe Compliance)
 spinBtn.addEventListener("click", () => {
     spinBtn.disabled = true;
     spinBtn.innerText = "🌀 Spinning...";
-    wheelContainer.classList.add("wheel-spinning");
     numericBallDisplay.innerText = "??"; 
     numericBallDisplay.style.color = "var(--gold)";
 
     const finalNumber = Math.floor(Math.random() * 37);
 
+    const extraDegrees = finalNumber * (360 / 37); 
+    const totalRotation = 2880 + extraDegrees; 
+
+    rouletteWheel.style.transform = `rotate(${totalRotation}deg)`;
+
+    // Clean 4000ms delay to perfectly align wheel landing with text updating
     setTimeout(() => {
-        wheelContainer.classList.remove("wheel-spinning");
-        
         spunNumber = finalNumber;
         numberDisplay.innerText = spunNumber;
         numericBallDisplay.innerText = spunNumber; 
@@ -125,7 +128,7 @@ spinBtn.addEventListener("click", () => {
         wagerControls.classList.remove("hidden");
         betAmountInput.max = bankroll; 
         
-    }, 1500); 
+    }, 4000); 
 });
 
 // 2. Lock In Wager and Load Question
@@ -214,4 +217,5 @@ nextTurnBtn.addEventListener("click", () => {
 
     numericBallDisplay.innerText = "-";
     numericBallDisplay.style.color = "var(--gold)";
+    rouletteWheel.style.transform = "rotate(0deg)";
 });

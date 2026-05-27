@@ -8,7 +8,6 @@
 </head>
 <body>
     <div class="game-container">
-        <!-- Casino Header Display -->
         <header class="casino-header">
             <div class="stat-box">
                 <span class="label">BANKROLL</span>
@@ -24,37 +23,33 @@
             </div>
         </header>
 
-       
-        <!-- Main Table Area -->
-<main class="table-area">
-    <!-- Visual Wheel and Betting Controls (Step 1) -->
-    <section id="betting-section" class="card">
-        <h2>Place Your Wager</h2>
-        
-        <!-- NEW VISUAL AREA -->
-        <div class="wheel-visualizer-container">
-            <!-- We display the numeric number *and* can add the image visualization here -->
-            <div class="numeric-visual">
-                <span id="numeric-ball-display">-</span>
-            </div>
-        </div>
+        <main class="table-area">
+            <section id="betting-section" class="card">
+                <h2>Place Your Wager</h2>
+                
+                <div class="wheel-outer-rim">
+                    <div class="wheel-pointer">▼</div>
+                    <div id="roulette-wheel" class="wheel-plate">
+                        <div class="wheel-center-hub">
+                            <span id="numeric-ball-display">-</span>
+                        </div>
+                    </div>
+                </div>
 
-        <p class="instructions">Spin the wheel to find your question tier, then choose your risk!</p>
-        <button id="spin-btn" class="casino-btn gold">🎰 Spin Wheel</button>
-        
-        <div id="wager-controls" class="wager-controls hidden">
-            <label for="bet-amount">Enter Bet Amount ($):</label>
-            <input type="number" id="bet-amount" min="1" value="10" />
-            <button id="lock-bet-btn" class="casino-btn green">Lock In Bet & Open Question</button>
-        </div>
-    </section>
+                <p class="instructions">Spin the wheel to find your question tier, then choose your risk!</p>
+                <button id="spin-btn" class="casino-btn gold">🎰 Spin Wheel</button>
+                
+                <div id="wager-controls" class="wager-controls hidden">
+                    <label for="bet-amount">Enter Bet Amount ($):</label>
+                    <input type="number" id="bet-amount" min="1" value="10" />
+                    <button id="lock-bet-btn" class="casino-btn green">Lock In Bet & Open Question</button>
+                </div>
+            </section>
 
-            <!-- Quiz Screen (Step 2 of the turn) -->
             <section id="quiz-section" class="card hidden">
                 <h3 id="question-text">Question will appear here...</h3>
                 <div id="options-container" class="options-grid">
-                    <!-- JavaScript will inject buttons here -->
-                </div>
+                    </div>
                 <div id="feedback-container" class="feedback-box hidden">
                     <p id="feedback-text"></p>
                     <p id="explanation-text" class="explanation"></p>

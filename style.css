@@ -25,7 +25,9 @@ body {
     padding: 20px;
 }
 
-/* Casino Header Styles */
+/* ==========================================
+   CASINO HEADER DASHBOARD
+   ========================================== */
 .casino-header {
     display: flex;
     justify-content: space-between;
@@ -60,7 +62,125 @@ body {
     color: var(--gold);
 }
 
-/* Table Area Cards */
+/* ==========================================
+   VISUAL ROULETTE WHEEL STRUCTURE
+   ========================================== */
+.wheel-outer-rim {
+    width: 240px;
+    height: 240px;
+    margin: 25px auto;
+    position: relative;
+    background: radial-gradient(circle, #4a2e1b 60%, #1a0f08 100%);
+    border: 8px solid var(--gold); 
+    border-radius: 50%;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.7), inset 0 0 15px rgba(0,0,0,0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* The Fixed Pin Indicator at the top */
+.wheel-pointer {
+    position: absolute;
+    top: -5px;
+    font-size: 1.8rem;
+    color: var(--gold);
+    text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+    z-index: 10;
+}
+
+/* The spinning main plate upgraded with authentic casino coloring */
+.wheel-plate {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    /* Exact European Roulette wheel layout sequence starting clockwise from 0 */
+    background: conic-gradient(
+        #39ff14 0deg 9.73deg,     /* 0 (Green) */
+        #1a1a1a 9.73deg 19.46deg,  /* 32 (Black) */
+        #d12323 19.46deg 29.19deg, /* 15 (Red) */
+        #1a1a1a 29.19deg 38.92deg, /* 19 (Black) */
+        #d12323 38.92deg 48.65deg, /* 4 (Red) */
+        #1a1a1a 48.65deg 58.38deg, /* 21 (Black) */
+        #d12323 58.38deg 68.11deg, /* 2 (Red) */
+        #1a1a1a 68.11deg 77.84deg, /* 25 (Black) */
+        #d12323 77.84deg 87.57deg, /* 17 (Red) */
+        #1a1a1a 87.57deg 97.3deg,  /* 34 (Black) */
+        #d12323 97.3deg 107.03deg, /* 6 (Red) */
+        #1a1a1a 107.03deg 116.76deg, /* 27 (Black) */
+        #d12323 116.76deg 126.49deg, /* 13 (Red) */
+        #1a1a1a 126.49deg 136.22deg, /* 36 (Black) */
+        #d12323 136.22deg 145.95deg, /* 11 (Red) */
+        #1a1a1a 145.95deg 155.68deg, /* 30 (Black) */
+        #d12323 155.68deg 165.41deg, /* 8 (Red) */
+        #1a1a1a 165.41deg 175.14deg, /* 23 (Black) */
+        #d12323 175.14deg 184.87deg, /* 10 (Red) */
+        #1a1a1a 184.87deg 194.6deg,  /* 5 (Black) */
+        #d12323 194.6deg 204.33deg,  /* 24 (Red) */
+        #1a1a1a 204.33deg 214.06deg, /* 16 (Black) */
+        #d12323 214.06deg 223.79deg, /* 33 (Red) */
+        #1a1a1a 223.79deg 233.52deg, /* 1 (Black) */
+        #d12323 233.52deg 243.25deg, /* 20 (Red) */
+        #1a1a1a 243.25deg 252.98deg, /* 14 (Black) */
+        #d12323 252.98deg 262.71deg, /* 31 (Red) */
+        #1a1a1a 262.71deg 272.44deg, /* 9 (Black) */
+        #d12323 272.44deg 282.17deg, /* 22 (Red) */
+        #1a1a1a 282.17deg 291.9deg,  /* 18 (Black) */
+        #d12323 291.9deg 301.63deg,  /* 29 (Red) */
+        #1a1a1a 301.63deg 311.36deg, /* 7 (Black) */
+        #d12323 311.36deg 321.09deg, /* 28 (Red) */
+        #1a1a1a 321.09deg 330.82deg, /* 12 (Black) */
+        #d12323 330.82deg 340.55deg, /* 35 (Red) */
+        #1a1a1a 340.55deg 350.28deg, /* 3 (Black) */
+        #d12323 350.28deg 360deg    /* 26 (Red) */
+    );
+    border: 6px solid #141414;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    /* This cubic-bezier creates the fast-acceleration-to-gradual-stop physics over 4 seconds */
+    transition: transform 4s cubic-bezier(0.15, 0.85, 0.1, 1);
+}
+
+/* Elegant gold dividers running from the center hub to separate numbers */
+.wheel-plate::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: repeating-conic-gradient(
+        transparent 0deg 9.5deg,
+        rgba(223, 177, 91, 0.25) 9.5deg 9.73deg
+    );
+    pointer-events: none;
+}
+
+/* The solid center hub holding the live rolling result */
+.wheel-center-hub {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #2e2e2e 0%, #141414 100%);
+    border: 3px solid var(--gold);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    z-index: 5;
+}
+
+#numeric-ball-display {
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: var(--gold);
+}
+
+/* ==========================================
+   TABLE AREA CARDS & CONTROLS
+   ========================================== */
 .card {
     background-color: var(--card-bg);
     border-radius: 12px;
@@ -78,6 +198,7 @@ h2, h3 {
 .instructions {
     color: #ccc;
     font-size: 0.95rem;
+    text-align: center;
 }
 
 /* Buttons and Controls */
@@ -174,37 +295,4 @@ input[type="number"]:focus {
 /* Helper Class to hide/show items */
 .hidden {
     display: none !important;
-}/* Styling for the Visual Spin Holder */
-.wheel-visualizer-container {
-    width: 100%;
-    height: 180px; /* Space to hold a wheel image or GIF */
-    background-color: #1a1a1a;
-    border: 3px solid #2e2e2e;
-    border-radius: 8px;
-    margin: 15px 0;
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden; /* Important for the blur illusion */
-    box-shadow: inset 0 0 15px rgba(0,0,0,0.8);
-}
-
-/* Numeric visual is shown first, but we can replace it with an image visualizer during 'Spin' */
-.numeric-visual {
-    font-size: 5rem;
-    font-weight: bold;
-    color: var(--gold);
-    text-shadow: 0 0 10px rgba(223, 177, 91, 0.5);
-}
-
-/* Optional: Add a class for when the spin is active */
-.wheel-spinning {
-    animation: simpleBlur 0.5s infinite;
-}
-
-@keyframes simpleBlur {
-    0% { filter: blur(0px); }
-    50% { filter: blur(3px); }
-    100% { filter: blur(0px); }
 }
