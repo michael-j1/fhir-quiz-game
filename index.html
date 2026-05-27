@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FHIR Interoperability Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>🏥 FHIR Interoperability Challenge</h1>
+        <div class="score-board">Score: <span id="score">0</span></div>
+        
+        <div class="question-box">
+            <p id="question-text">Loading question...</p>
+            <pre><code id="code-snippet"></code></pre>
+        </div>
+
+        <div id="options-container" class="options-grid">
+            </div>
+
+        <button id="next-btn" class="hidden">Next Question ➔</button>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #eef2f7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+.game-container {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    max-width: 600px;
+    width: 100%;
+}
+h1 {
+    color: #005a9c;
+    text-align: center;
+}
+.score-board {
+    text-align: right;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+.question-box {
+    background: #f7fafc;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 5px solid #005a9c;
+}
+pre {
+    background: #2d3748;
+    color: #fff;
+    padding: 15px;
+    border-radius: 6px;
+    font-family: monospace;
+}
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 20px;
+}
+button {
+    padding: 12px;
+    font-size: 15px;
+    border: 2px solid #cbd5e0;
+    border-radius: 6px;
+    background: white;
+    cursor: pointer;
+}
+button.correct {
+    background: #48bb78 !important;
+    color: white;
+}
+button.wrong {
+    background: #f56565 !important;
+    color: white;
+}
+.hidden { display: none; }
+#next-btn {
+    width: 100%;
+    background: #005a9c;
+    color: white;
+    margin-top: 15px;
+}
